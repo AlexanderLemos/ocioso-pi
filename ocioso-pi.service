@@ -1,0 +1,36 @@
+[Unit]
+Description=ocioso-pi: reinicia a placa apos inatividade de teclado/mouse/leitor
+Documentation=https://github.com/AlexanderLemos/ocioso-pi
+After=multi-user.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/ocioso-pi
+ExecStart=/usr/bin/python3 -u /usr/local/bin/ocioso-pi.py
+Restart=always
+RestartSec=5
+
+# Endurecimento: o servico so precisa LER /dev/input e pedir o reinicio ao systemd.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+DevicePolicy=closed
+DeviceAllow=char-input r
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
